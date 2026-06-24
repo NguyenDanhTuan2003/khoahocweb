@@ -1,0 +1,39 @@
+<div class="container py-4">
+    <h3 class="mb-4">Danh sách đơn hàng chờ xác nhận</h3>
+    
+    <table class="table table-hover shadow-sm bg-white">
+        <thead class="table-light">
+            <tr>
+                <th>Người mua</th>
+                <th>Sản phẩm</th>
+                <th>Tổng tiền</th>
+                <th>Ngày tạo</th>
+                <th>Thao tác</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{#each orders}}
+            <tr>
+                <td>{{this.user_id.username}}</td>
+                <td>
+                    {{#each this.products}}
+                        <div class="badge bg-secondary">{{this.product_id.title}} (x{{this.quantity}})</div>
+                    {{/each}}
+                </td>
+                <td class="text-danger fw-bold">{{this.total_amount}} đ</td>
+                <td>{{formatDate this.createdAt}}</td> <td>
+                    <form action="/admin/orders/{{this._id}}" method="POST">
+                        <button type="submit" class="btn btn-sm btn-success">
+                            <i class="bi bi-check-lg"></i> Hoàn tất
+                        </button>
+                    </form>
+                </td>
+            </tr>
+            {{else}}
+            <tr>
+                <td colspan="5" class="text-center text-muted">Hiện không có đơn hàng nào chờ xử lý.</td>
+            </tr>
+            {{/each}}
+        </tbody>
+    </table>
+</div>

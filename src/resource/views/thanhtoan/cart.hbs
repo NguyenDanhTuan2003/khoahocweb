@@ -1,0 +1,102 @@
+<div class="container my-4">
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <table class="table align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th style="width: 5%">Chọn</th>
+                        <th style="width: 45%">Sản phẩm</th>
+                        <th style="width: 20%">Đơn giá</th>
+                        <th style="width: 15%">Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {{#each cart}}
+                    <tr class="item-row" data-id="{{this.product_id}}" data-batch="{{this.batch_number}}" data-price="{{this.sale_price}}">
+                        <td>
+                            <input type="checkbox" class="form-check-input item-checkbox" onchange="calcTotal()">
+                        </td>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <img src="/img/{{this.avatar}}" class="img-thumbnail me-3" style="width: 60px; height: 60px; object-fit: cover;">
+                                <span class="fw-bold">{{this.product_name}}</span>
+                            </div>
+                        </td>
+                        <td class="text-danger fw-bold">{{this.sale_price}}đ</td>
+                        <td>
+                            <button class="btn btn-outline-danger btn-sm" onclick="xoa('{{this._id}}')">Xóa</button>
+                        </td>
+                    </tr>
+                    {{/each}}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-end align-items-center mt-3 p-3 bg-white border shadow-sm">
+        <span class="me-4 fs-5">Tổng thanh toán: 
+            <strong class="text-danger fs-3" id="total-val">0</strong>đ
+        </span>
+        <button class="btn btn-danger btn-lg px-5" onclick="datHang()">Mua Hàng</button>
+    </div>
+</div>
+
+<script>
+function calcTotal() {
+    let total = 0;
+    document.querySelectorAll('.item-checkbox:checked').forEach(cb => {
+        const row = cb.closest('.item-row');
+        const price = parseFloat(row.dataset.price);
+        
+        console.log("Giá đang đọc được:", price); 
+        
+        if (!isNaN(price)) {
+            total += price;
+        }
+    });
+    document.getElementById('total-val').innerText = total.toLocaleString();
+}
+
+async function xoa(cartId) {
+    if (!confirm('Bạn có chắc chắn muốn xóa sản phẩm này?')) return;
+    
+    try {
+        const res = await fetch(`/cart/delete/${cartId}`, { method: 'DELETE' });
+        const data = await res.json();
+        if (data.success) {
+            location.reload(); 
+        } else {
+            alert('Xóa không thành công');
+        }
+    } catch (err) {
+        console.error(err);
+    }
+}
+
+async function datHang() {
+    const selectedItems = [];
+    document.querySelectorAll('.item-checkbox:checked').forEach(cb => {
+        const row = cb.closest('.item-row');
+        selectedItems.push({
+            product_id: row.dataset.id,
+            batch_number: row.dataset.batch, 
+            price: row.dataset.price
+        });
+    });
+
+    if (selectedItems.length === 0) return alert('Vui lòng chọn sản phẩm!');
+
+    const res = await fetch('/cart/create-order', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ selectedItems })
+    });
+    
+    const result = await res.json();
+    if(result.success) {
+        window.location.href = '/order-success';
+    } else {
+        alert(result.message || "Lỗi đặt hàng");
+    }
+}
+</script>

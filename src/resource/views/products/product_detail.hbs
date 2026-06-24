@@ -1,0 +1,86 @@
+<div class="container mt-5">
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <div class="card p-4 border-0 shadow-sm rounded-3 bg-white h-100">
+                <img src="/img/{{product.thumbnail}}" class="img-fluid rounded-3 mb-3" alt="Thumbnail">
+                <h3 class="fw-bold">{{product.title}}</h3>
+                <p class="text-muted">{{product.description}}</p>
+                <h4 class="text-primary fw-bold">{{product.current_price}} VND</h4>
+                <div class="mt-3">
+                    <form action="/product/payment/{{idproduct}}?batch_number={{product.batch_number}}" method="POST" class="d-inline-block">
+                        <button type="submit" class="btn btn-success px-4">Mua ngay</button>
+                    </form>
+                    <form action="/product/them/{{idproduct}}?batch_number={{product.batch_number}}" method="POST" class="d-inline-block">
+                        <button type="submit" class="btn btn-outline-primary px-4">Thêm vào giỏ</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card p-4 border-0 shadow-sm rounded-3 bg-light h-100">
+                <h5 class="mb-3 text-secondary">Thông tin giảng viên</h5>
+                {{#if instructor}}
+                <img src="/img/{{instructor.avatar}}" class="rounded-circle mb-3 border border-3 border-white shadow-sm"
+                    style="width: 100px; height: 100px; object-fit: cover;" alt="Instructor">
+                <p class="mb-1"><strong>{{instructor.name}}</strong></p>
+                <p class="text-muted small"><i class="bi bi-envelope"></i> {{instructor.email}}</p>
+                {{else}}
+                <p class="text-muted">Thông tin giảng viên không khả dụng.</p>
+                {{/if}}
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card p-4 border-0 shadow-sm rounded-3" style="background-color: #f8f9fa;">
+                <h5 class="mb-4 fw-bold text-dark">Danh sách bài học thử</h5>
+                <div class="accordion" id="lessonAccordion">
+                    {{#each lessons}}
+                    <div class="accordion-item border-0 mb-2 rounded-3 overflow-hidden">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed bg-white fw-semibold" type="button"
+                                data-bs-toggle="collapse" data-bs-target="#collapse{{@index}}">
+                                {{this.title}}
+                            </button>
+                        </h2>
+                        <div id="collapse{{@index}}" class="accordion-collapse collapse"
+                            data-bs-parent="#lessonAccordion">
+                            <div class="accordion-body bg-white">
+                                <div class="ratio ratio-16x9">
+                                    <iframe src="{{this.video_url}}" allowfullscreen></iframe>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {{else}}
+                    <div class="text-center py-4 text-muted">
+                        <i class="bi bi-camera-video-off fs-3"></i>
+                        <p>Khóa học này hiện chưa có bài học thử.</p>
+                    </div>
+                    {{/each}}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+            <div class="card p-4 border-0 shadow-sm rounded-3 bg-white">
+                <h5 class="mb-3 fw-bold">Nhận xét của học viên</h5>
+                {{#each comments}}
+                <div class="d-flex border-bottom py-3">
+                    <div class="flex-grow-1">
+                        <strong class="text-primary">Học viên: {{this.user_id}}</strong>
+                        <p class="mb-1">{{this.content}}</p>
+                        <small class="text-warning">Đánh giá: {{this.rating}} ★</small>
+                    </div>
+                </div>
+                {{else}}
+                <p class="text-muted py-2">Chưa có nhận xét nào. Hãy là người đầu tiên đánh giá khóa học này!</p>
+                {{/each}}
+            </div>
+        </div>
+    </div>
+</div>

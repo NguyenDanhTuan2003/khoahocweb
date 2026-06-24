@@ -1,0 +1,67 @@
+<div class="container mt-4">
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <div class="card p-3 border-warning bg-light">
+                <img src="{{course.avatar}}" class="img-fluid rounded mb-2" alt="Course">
+                <h3>{{course.name}}</h3>
+                <p>{{course.description}}</p>
+                <h4 class="text-danger">{{course.price}} VND</h4>
+                <div class="mt-2">
+                    <button class="btn btn-primary">Mua</button>
+                    <button class="btn btn-outline-secondary">Thêm vào giỏ hàng</button>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card p-3 border-warning bg-light h-100">
+                <h5>Thông tin giảng viên</h5>
+                <img src="{{instructor.avatar}}" class="rounded-circle mb-2" style="width: 80px;" alt="Instructor">
+                <p><strong>{{instructor.name}}</strong></p>
+                <p><small>{{instructor.email}}</small></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card p-3 border-warning bg-light">
+                <h5>Danh sách bài học thử</h5>
+                <ul class="list-group list-group-flush">
+                    <div class="accordion" id="lessonAccordion">
+                        {{#each lessons}}
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapse{{@index}}">
+                                    {{this.title}}
+                                </button>
+                            </h2>
+                            <div id="collapse{{@index}}" class="accordion-collapse collapse"
+                                data-bs-parent="#lessonAccordion">
+                                <div class="accordion-body">
+                                    <div class="ratio ratio-16x9">
+                                        <iframe src="{{this.videoUrl}}" allowfullscreen></iframe>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {{/each}}
+                    </div>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+            <div class="card p-3 border-warning bg-light">
+                <h5>Comment của các học sinh</h5>
+                {{#each comments}}
+                <div class="border-bottom py-2">
+                    <strong>{{this.username}}:</strong> {{this.content}}
+                </div>
+                {{/each}}
+            </div>
+        </div>
+    </div>
+</div>

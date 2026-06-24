@@ -1,0 +1,25 @@
+<div class="container py-4">
+    <h5 class="fw-bold">Gửi đánh giá của bạn</h5>
+    <form action="/comment/create" method="POST" class="card p-4 shadow-sm border-0">
+        <input type="hidden" name="product_id" value="{{product.product_id}}">
+        <input type="hidden" name="user_id" value="{{product.user_id}}">
+        
+        <div class="mb-3">
+            <label class="form-label">Đánh giá (1-5 sao)</label>
+            <select name="rating" class="form-select w-25">
+                <option value="5">5 Sao</option>
+                <option value="4">4 Sao</option>
+                <option value="3">3 Sao</option>
+                <option value="2">2 Sao</option>
+                <option value="1">1 Sao</option>
+            </select>
+        </div>
+        
+        <div class="mb-3">
+            <label class="form-label">Nhận xét</label>
+            <textarea name="content" class="form-control" rows="3" placeholder="Chia sẻ cảm nhận của bạn về khóa học..."></textarea>
+        </div>
+        
+        <button type="submit" class="btn btn-primary">Nộp đánh giá</button>
+    </form>
+</div>
